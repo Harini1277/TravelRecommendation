@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Recommendation</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f8ff;
+        }
+
+        nav {
+            background: #123c4a;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+        }
+
+        input, button {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #20b2aa;
+            color: white;
+            cursor: pointer;
+        }
+
+        h1 {
+            text-align: center;
+            color: #123c4a;
+        }
+
+        #results {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            width: 260px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #aaa;
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact Us</a>
+    </div>
+
+    <div>
+        <input type="text" id="search" placeholder="Search destinations">
+        <button onclick="searchPlace()">Search</button>
+        <button onclick="clearSearch()">Clear</button>
+    </div>
+</nav>
+
+<h1>Explore Beautiful Destinations</h1>
+
+<div id="results"></div>
+
+
+<script>
+    const beaches = [
+        {
+            name: "Maldives Beach",
+            image: "https://loremflickr.com/600/400/maldives,beach",
+            description: "Enjoy crystal-clear water and white sand."
+        },
+        {
+            name: "Bora Bora Beach",
+            image: "https://loremflickr.com/600/400/tropical,beach",
+            description: "Explore this beautiful tropical paradise."
+        }
+    ];
+
+   
+const temples = [
+    {
+        name: "Meenakshi Temple",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Meenakshi_Temple_-_Madurai.jpg?width=600",
+        description: "Visit the famous historic Meenakshi Temple in Madurai, India."
+    },
+    {
+        name: "Golden Temple",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/The_Golden_Temple_in_Amritsar.jpg?width=600",
+        description: "Explore the beautiful Golden Temple in Amritsar, India."
+    }
+];
+
+const countries = [
+    {
+        name: "Japan",
+        image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600",
+        description: "Explore Japan's beautiful temples and cherry blossoms."
+    },
+    {
+        name: "France",
+        image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600",
+        description: "Discover France and the beautiful Eiffel Tower."
+    }
+];
+
+
+    function displayPlaces(places) {
+        const results = document.getElementById("results");
+        results.innerHTML = "";
+
+        places.forEach(place => {
+            results.innerHTML += `
+                <div class="card">
+                    <img src="${place.image}" alt="${place.name}">
+                    <h2>${place.name}</h2>
+                    <p>${place.description}</p>
+                </div>
+            `;
+        });
+    }
+
+     
+    function searchPlace() {
+    const value = document.getElementById("search")
+        .value.toLowerCase().trim();
+
+    if (value.includes("beach")) {
+        displayPlaces(beaches);
+    }
+    else if (value.includes("temple")) {
+        displayPlaces(temples);
+    }
+    else if (value.includes("country")) {
+        displayPlaces(countries);
+    }
+    else {
+        document.getElementById("results").innerHTML =
+            "<h2>No recommendations found!</h2>";
+    }
+    }
+
+    function clearSearch() {
+        document.getElementById("search").value = "";
+        document.getElementById("results").innerHTML = "";
+    }
+</script>
+
+</body>
+</html>
